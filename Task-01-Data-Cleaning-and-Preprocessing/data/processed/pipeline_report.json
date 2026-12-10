@@ -1,0 +1,200 @@
+{
+  "raw_audit": {
+    "rows": 891,
+    "columns": 12,
+    "duplicate_rows": 0,
+    "dtypes": {
+      "PassengerId": "int64",
+      "Survived": "int64",
+      "Pclass": "int64",
+      "Name": "str",
+      "Sex": "str",
+      "Age": "float64",
+      "SibSp": "int64",
+      "Parch": "int64",
+      "Ticket": "str",
+      "Fare": "float64",
+      "Cabin": "str",
+      "Embarked": "str"
+    },
+    "missing_summary": {
+      "Age": {
+        "count": 177,
+        "percent": 19.87
+      },
+      "Cabin": {
+        "count": 687,
+        "percent": 77.1
+      },
+      "Embarked": {
+        "count": 2,
+        "percent": 0.22
+      }
+    },
+    "total_missing_cells": 866,
+    "target_distribution": {
+      "0": {
+        "count": 549,
+        "percent": 61.62
+      },
+      "1": {
+        "count": 342,
+        "percent": 38.38
+      }
+    }
+  },
+  "encoded_shape": [
+    891,
+    24
+  ],
+  "encoded_columns": [
+    "Survived",
+    "Pclass",
+    "Sex",
+    "Age",
+    "SibSp",
+    "Parch",
+    "Fare",
+    "Has_Cabin",
+    "Family_Size",
+    "Is_Alone",
+    "Embarked_Q",
+    "Embarked_S",
+    "Title_Miss",
+    "Title_Mr",
+    "Title_Mrs",
+    "Title_Rare",
+    "Deck_B",
+    "Deck_C",
+    "Deck_D",
+    "Deck_E",
+    "Deck_F",
+    "Deck_G",
+    "Deck_T",
+    "Deck_Unknown"
+  ],
+  "no_outliers_shape": [
+    751,
+    24
+  ],
+  "outlier_report": [
+    {
+      "feature": "Age",
+      "q1": 21.5,
+      "q3": 36.0,
+      "iqr": 14.5,
+      "lower_bound": -0.25,
+      "upper_bound": 57.75,
+      "outlier_count": 33,
+      "outlier_percent": 3.7
+    },
+    {
+      "feature": "Fare",
+      "q1": 7.9104,
+      "q3": 31.0,
+      "iqr": 23.0896,
+      "lower_bound": -26.724,
+      "upper_bound": 65.6344,
+      "outlier_count": 116,
+      "outlier_percent": 13.02
+    }
+  ],
+  "benchmark": [
+    {
+      "stage": "1. Minimal Raw (Numeric Only)",
+      "model": "LogisticRegression",
+      "accuracy_mean": 69.7,
+      "accuracy_std": 1.67,
+      "f1_mean": 52.71,
+      "roc_auc_mean": 72.58
+    },
+    {
+      "stage": "1. Minimal Raw (Numeric Only)",
+      "model": "KNN (k=7)",
+      "accuracy_mean": 67.9,
+      "accuracy_std": 2.81,
+      "f1_mean": 57.17,
+      "roc_auc_mean": 72.24
+    },
+    {
+      "stage": "1. Minimal Raw (Numeric Only)",
+      "model": "RandomForest",
+      "accuracy_mean": 73.4,
+      "accuracy_std": 1.59,
+      "f1_mean": 59.01,
+      "roc_auc_mean": 77.35
+    },
+    {
+      "stage": "2. Cleaned + Encoded (Unscaled)",
+      "model": "LogisticRegression",
+      "accuracy_mean": 82.94,
+      "accuracy_std": 1.49,
+      "f1_mean": 77.17,
+      "roc_auc_mean": 87.22
+    },
+    {
+      "stage": "2. Cleaned + Encoded (Unscaled)",
+      "model": "KNN (k=7)",
+      "accuracy_mean": 73.73,
+      "accuracy_std": 2.33,
+      "f1_mean": 64.11,
+      "roc_auc_mean": 77.87
+    },
+    {
+      "stage": "2. Cleaned + Encoded (Unscaled)",
+      "model": "RandomForest",
+      "accuracy_mean": 83.05,
+      "accuracy_std": 1.67,
+      "f1_mean": 76.73,
+      "roc_auc_mean": 87.26
+    },
+    {
+      "stage": "3. Full Pipeline (+ StandardScaler)",
+      "model": "LogisticRegression",
+      "accuracy_mean": 82.94,
+      "accuracy_std": 1.49,
+      "f1_mean": 77.17,
+      "roc_auc_mean": 87.28
+    },
+    {
+      "stage": "3. Full Pipeline (+ StandardScaler)",
+      "model": "KNN (k=7)",
+      "accuracy_mean": 81.48,
+      "accuracy_std": 2.81,
+      "f1_mean": 74.25,
+      "roc_auc_mean": 86.64
+    },
+    {
+      "stage": "3. Full Pipeline (+ StandardScaler)",
+      "model": "RandomForest",
+      "accuracy_mean": 82.94,
+      "accuracy_std": 1.53,
+      "f1_mean": 76.54,
+      "roc_auc_mean": 87.26
+    },
+    {
+      "stage": "4. Full Pipeline (+ IQR Outlier Removal)",
+      "model": "LogisticRegression",
+      "accuracy_mean": 81.14,
+      "accuracy_std": 1.97,
+      "f1_mean": 75.63,
+      "roc_auc_mean": 86.04
+    },
+    {
+      "stage": "4. Full Pipeline (+ IQR Outlier Removal)",
+      "model": "KNN (k=7)",
+      "accuracy_mean": 79.91,
+      "accuracy_std": 2.42,
+      "f1_mean": 72.66,
+      "roc_auc_mean": 86.14
+    },
+    {
+      "stage": "4. Full Pipeline (+ IQR Outlier Removal)",
+      "model": "RandomForest",
+      "accuracy_mean": 82.83,
+      "accuracy_std": 2.03,
+      "f1_mean": 77.33,
+      "roc_auc_mean": 86.9
+    }
+  ]
+}
