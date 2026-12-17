@@ -1,0 +1,33 @@
+digraph Tree {
+node [shape=box, style="filled, rounded", color="black", fontname="helvetica"] ;
+edge [fontname="helvetica"] ;
+0 [label="cp <= 0.5\ngini = 0.496\nsamples = 241\nvalue = [110, 131]\nclass = Heart Disease", fillcolor="#dfeffb"] ;
+1 [label="oldpeak <= 0.7\ngini = 0.379\nsamples = 114\nvalue = [85, 29]\nclass = No Disease", fillcolor="#eeac7d"] ;
+0 -> 1 [labeldistance=2.5, labelangle=45, headlabel="True"] ;
+2 [label="ca <= 0.5\ngini = 0.497\nsamples = 41\nvalue = [19, 22]\nclass = Heart Disease", fillcolor="#e4f2fb"] ;
+1 -> 2 ;
+3 [label="gini = 0.403\nsamples = 25\nvalue = [7.0, 18.0]\nclass = Heart Disease", fillcolor="#86c3ef"] ;
+2 -> 3 ;
+4 [label="gini = 0.375\nsamples = 16\nvalue = [12, 4]\nclass = No Disease", fillcolor="#eeab7b"] ;
+2 -> 4 ;
+5 [label="thal <= 2.5\ngini = 0.173\nsamples = 73\nvalue = [66, 7]\nclass = No Disease", fillcolor="#e88e4e"] ;
+1 -> 5 ;
+6 [label="gini = 0.423\nsamples = 23\nvalue = [16, 7]\nclass = No Disease", fillcolor="#f0b890"] ;
+5 -> 6 ;
+7 [label="gini = 0.0\nsamples = 50\nvalue = [50, 0]\nclass = No Disease", fillcolor="#e58139"] ;
+5 -> 7 ;
+8 [label="thal <= 2.5\ngini = 0.316\nsamples = 127\nvalue = [25, 102]\nclass = Heart Disease", fillcolor="#6ab5eb"] ;
+0 -> 8 [labeldistance=2.5, labelangle=-45, headlabel="False"] ;
+9 [label="thal <= 1.5\ngini = 0.203\nsamples = 96\nvalue = [11, 85]\nclass = Heart Disease", fillcolor="#53aae8"] ;
+8 -> 9 ;
+10 [label="gini = 0.48\nsamples = 5\nvalue = [3, 2]\nclass = No Disease", fillcolor="#f6d5bd"] ;
+9 -> 10 ;
+11 [label="gini = 0.16\nsamples = 91\nvalue = [8, 83]\nclass = Heart Disease", fillcolor="#4ca6e8"] ;
+9 -> 11 ;
+12 [label="thalach <= 142.5\ngini = 0.495\nsamples = 31\nvalue = [14, 17]\nclass = Heart Disease", fillcolor="#dceefa"] ;
+8 -> 12 ;
+13 [label="gini = 0.245\nsamples = 7\nvalue = [6, 1]\nclass = No Disease", fillcolor="#e9965a"] ;
+12 -> 13 ;
+14 [label="gini = 0.444\nsamples = 24\nvalue = [8, 16]\nclass = Heart Disease", fillcolor="#9ccef2"] ;
+12 -> 14 ;
+}
